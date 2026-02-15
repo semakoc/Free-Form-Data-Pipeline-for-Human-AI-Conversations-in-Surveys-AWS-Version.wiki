@@ -71,7 +71,7 @@ Important:
 The iframe must point to the public tunnel URL.
 Do not link directly to local files such as ```server.py``` or ```index.html```.
 
-##Step 3.5: Add the iframe Question in Qualtrics
+## Step 3.5: Add the iframe Question in Qualtrics
 
 1. Add a Descriptive Text question where the chatbot should appear.
 2. Open the Rich Content Editor.
