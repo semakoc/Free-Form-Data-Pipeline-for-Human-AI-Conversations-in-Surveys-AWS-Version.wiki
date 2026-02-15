@@ -34,3 +34,39 @@ In chatbot.py:
 
 ### 7. Start the Flask server locally (Run the app)
 ```python3 chatbot.py```
+
+---
+# Parallel Screen use
+We recommend using _screen_ to keep the chatbot and Cloudflare tunnel running in separate terminal sessions.
+
+### Step-by-Step Setup
+### 1. Start the Flask App in One Screen
+Start the Cloudflare Tunnel in Another Screen
+```screen -s chatbot (screen name)```
+```python 3 chatbot.py```
+
+Then, press Ctrl+A, then D to detach from the screen and return to the home terminal
+
+### 2. Start the Cloudflare Tunnel in Another Screen
+```screen -S tunnel```
+```cloudflared tunnel --url http://localhost:5000 #Command to create tunnel```
+  
+This will generate a temporary URL like this:
+"moral-walrus-sunset.trycloudflare.com"
+
+**These are some useful commands to navigate in and out of your screens**
+- screen -ls            # list screens
+- screen -r chatbot     # reattach chatbot
+- screen -r tunnel      # reattach tunnel
+
+Using screens allows for the tunnel and the Flask app to run continuously within one instance window. 
+
+---
+
+# Cloudflare Tunnel Creation
+Using a temporary Cloudflare tunnel allows the Flask app to be accessed publicly via a generated URL. A **new tunnel is created each time the command is run**, and a **new URL is assigned**.
+- A new tunnel must be created each time the EC2 instance is restarted.
+- However, if the instance remains running and the tunnel is started inside a persistent _screen_ session, the same tunnel will stay active.
+
+**To start a temporary tunnel:**
+```cloudflared tunnel --url http://localhost:5000```
