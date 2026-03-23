@@ -15,8 +15,8 @@ Recommended Configuration
 
 ### 2. Connect to Your Instance
 SSH lets you remotely control your EC2 instance from your terminal. Before you start, grab two things:
-- **Your .pem key file — downloaded when you created the instance
-- **Your public IP — found in AWS Console → EC2 → Instances → click your instance → Public IPv4 address
+- **Your .pem key file** — downloaded when you created the instance
+- **Your public IP** — found in AWS Console → EC2 → Instances → click your instance → Public IPv4 address
 
 Then connect:
 
