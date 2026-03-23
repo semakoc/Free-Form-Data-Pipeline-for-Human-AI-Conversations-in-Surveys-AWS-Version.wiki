@@ -14,7 +14,21 @@ Recommended Configuration
   - Do NOT open Port 5000 publicly if using Cloudflare Tunnel
 
 ### 2. Connect to Your Instance
+SSH lets you remotely control your EC2 instance from your terminal. Before you start, grab two things:
+- **Your .pem key file — downloaded when you created the instance
+- **Your public IP — found in AWS Console → EC2 → Instances → click your instance → Public IPv4 address
+
+Then connect:
+
 ```ssh -i your-key.pem ec2-user@your-ec2-public-ip```
+
+Toubleshooting:
+Open your terminal, navigate to your .pem file and change its permissions:
+
+```cd ~/Downloads```
+
+```chmod 400 your-key.pem```
+
 
 ### 3. Install Dependencies
 ```sudo yum update -y```
